@@ -11,8 +11,8 @@ Son güncelleme: 2026-11-15, gece.
 
 ## Genel durum
 - **Katalog** (`katalog/`, ayrı repo `csyNEMES1S/skilllb-katalog`): yayında. https://csynemes1s.github.io/skilllb-katalog/catalog.json
-  - Yayındaki sürümde 62 skill var. Yerelde push edilmemiş tek commit: 7d68f64 (liste.html sertleştirmesi).
-- **Uygulama** (bu repo, henüz GitHub'da yok): Görev 0–13 bitti ve incelendi. 123 arayüz testi ve 122 Rust testi geçiyor. `npm run tauri build` çalışıyor: `src-tauri/target/release/bundle/nsis/SkillLB_0.1.0_x64-setup.exe` (3,34 MiB). Release exe yayındaki katalogla açılıyor, görseller yükleniyor.
+  - Yayındaki sürümde 62 skill var, bütün commit'ler push edildi.
+- **Uygulama** (repo `csyNEMES1S/skilllb`, public): v0.1.0 etiketlendi. GitHub sürüm işi exe'yi derledi, Releases'ta **taslak** olarak duruyor. Yayınlamayı kullanıcı yapacak. Görev 0–13 bitti ve incelendi. 123 arayüz testi ve 122 Rust testi geçiyor. `npm run tauri build` çalışıyor: `src-tauri/target/release/bundle/nsis/SkillLB_0.1.0_x64-setup.exe` (3,34 MiB). Release exe yayındaki katalogla açılıyor, görseller yükleniyor.
 
 | Görev | Durum |
 |---|---|
@@ -24,11 +24,8 @@ Son güncelleme: 2026-11-15, gece.
 | 13 Çok dilli arayüz (TR + EN) | ✅ incelendi |
 
 ## Sıradaki işler (sırayla)
-1. **Kullanıcı onayıyla** katalog reposundaki yeni commit'i (7d68f64, liste.html sertleştirmesi) push et.
-2. **Kullanıcı onayıyla** uygulama reposunu oluştur ve ilk sürümü etiketle:
-   - `git branch -m master main` (dal `master` ise)
-   - `gh repo create csyNEMES1S/skilllb --public --source . --push`
-   - `git tag v0.1.0`, `git push origin v0.1.0`. Release taslak oluşur, yayınlamayı kullanıcı yapar.
+1. Kullanıcı Releases'taki v0.1.0 taslağını yayınlar.
+2. 2. sürüm için fikirler: kullanıcı örnekleri ve onay kuyruğu, kod imzalama, klasör seçimini Rust tarafına almak (`ozel_yol_sec`).
 3. Elle denenmemiş maddeler (kullanıcı isterse): Kurulu ekranında Kapat/Aç/Kaldır, Antigravity'ye kurulum, çevrimdışı şeridi. 2026-11-15 denemesinde `slack-gif-creator` artık kurulu değildi (Kurulu (0)), bu yüzden yeni bir skill kurulmadan Kapat/Aç denenemedi; bu akışlar Rust testleriyle kapsanıyor.
 
 ## Kararlar (özet)
