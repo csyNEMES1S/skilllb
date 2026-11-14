@@ -1,0 +1,74 @@
+name: Sürüm
+
+# "v" ile başlayan bir etiket gönderildiğinde testleri çalıştırır, Windows
+# kurulum dosyasını (NSIS exe) derler ve taslak (draft) bir Release oluşturur.
+# Yayınlama kararı repo sahibine kalır.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: surum-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  derle:
+    name: Windows exe derle
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node 22 kur
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Rust (stable) kur
+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+
+      - name: Rust önbelleği
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Arayüz testleri
+        run: npx vitest run
+
+      - name: Rust testleri
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Derle ve taslak Release oluştur
+        uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # action-v0.6.2 (v0)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "SkillLB ${{ github.ref_name }}"
+          releaseDraft: true
+          prerelease: false
+          includeUpdaterJson: false
+          releaseBody: |
+            Windows 10/11 (64 bit) için kurulum dosyası: `SkillLB_..._x64-setup.exe`
+
+            ### Windows uyarısı çıkarsa
+
+            *"Windows bilgisayarınızı korudu" uyarısı çıkarsa → **Ek bilgi** → **Yine de çalıştır**.* Uygulama imzasız olduğu için çıkar; virüs anlamına gelmez, kaynak kodun tamamı bu repoda.
+
+            Resimli anlatım için README'deki "Windows uyarısı çıkarsa" bölümüne bak.
+
+            SkillLB'nin Anthropic veya Google ile resmi bir bağı yoktur.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="Örnek ekran: Ayarlar ve Skills bölümü">
+<style>
+.z{fill:#ecebf3}.p{fill:#ffffff;stroke:#dcdae6}.c{fill:#f3f2f7;stroke:#dcdae6}.t{font:500 13px Inter,system-ui,sans-serif;fill:#1d1b26}.m{font:12px Inter,system-ui,sans-serif;fill:#6b6880}
+.v{fill:#e2672f}.vt{font:600 13px Inter,system-ui,sans-serif;fill:#ffffff}.vc{fill:none;stroke:#e2672f;stroke-width:2;stroke-dasharray:6 4}.o{fill:#e2672f;font:700 22px "Space Grotesk",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){.z{fill:#24232f}.p{fill:#1b1a24;stroke:#302e3e}.c{fill:#121119;stroke:#302e3e}.t{fill:#eceaf5}.m{fill:#9c99b2}.v{fill:#f0804a}.vt{fill:#1a0f08}.vc{stroke:#f0804a}.o{fill:#f0804a}}
+</style>
+<rect class="z" width="640" height="180" rx="10"/>
+<rect class="p" x="20" y="16" width="600" height="148" rx="10"/>
+<rect class="c" x="20.5" y="16.5" width="150" height="147" rx="10"/>
+<text class="m" x="36" y="44">Menü</text>
+<rect class="v" x="32" y="56" width="126" height="28" rx="7"/><text class="vt" x="44" y="75">Ayarlar</text>
+<text class="m" x="44" y="106">Sohbetler</text>
+<text class="m" x="44" y="130">Projeler</text>
+<text class="t" x="194" y="46">Ayarlar</text>
+<rect class="c" x="194" y="60" width="130" height="28" rx="7"/><text class="m" x="208" y="79">Genel</text>
+<rect class="vc" x="194" y="96" width="130" height="28" rx="7"/><text class="t" x="208" y="115">Skills</text>
+<text class="o" x="338" y="118">←</text><text class="m" x="366" y="115">Burayı aç</text>
+<rect class="c" x="194" y="132" width="130" height="22" rx="7"/>
+</svg>

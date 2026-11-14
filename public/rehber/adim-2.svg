@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="Örnek ekran: Skill yükle düğmesi ve zip dosyasını sürükleme">
+<style>
+.z{fill:#ecebf3}.p{fill:#ffffff;stroke:#dcdae6}.c{fill:#f3f2f7;stroke:#dcdae6}.t{font:500 13px Inter,system-ui,sans-serif;fill:#1d1b26}.m{font:12px Inter,system-ui,sans-serif;fill:#6b6880}
+.v{fill:#e2672f}.vt{font:600 13px Inter,system-ui,sans-serif;fill:#ffffff}.vc{fill:none;stroke:#e2672f;stroke-width:2;stroke-dasharray:6 4}.o{fill:#e2672f;font:700 22px "Space Grotesk",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){.z{fill:#24232f}.p{fill:#1b1a24;stroke:#302e3e}.c{fill:#121119;stroke:#302e3e}.t{fill:#eceaf5}.m{fill:#9c99b2}.v{fill:#f0804a}.vt{fill:#1a0f08}.vc{stroke:#f0804a}.o{fill:#f0804a}}
+</style>
+<rect class="z" width="640" height="180" rx="10"/>
+<rect class="p" x="20" y="16" width="600" height="148" rx="10"/>
+<text class="t" x="40" y="46">Ayarlar → Skills</text>
+<rect class="v" x="480" y="28" width="120" height="28" rx="7"/><text class="vt" x="496" y="47">Skill yükle</text>
+<rect class="vc" x="40" y="70" width="560" height="80" rx="10"/>
+<text class="t" x="232" y="106">zip dosyasını buraya sürükle</text>
+<rect class="c" x="90" y="88" width="90" height="44" rx="7"/><text class="m" x="104" y="115">skill.zip</text>
+<text class="o" x="190" y="117">→</text>
+</svg>

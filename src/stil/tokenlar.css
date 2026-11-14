@@ -1,0 +1,37 @@
+/* Renk ve yazı tipi token'ları: docs/superpowers/specs/skilllb-taslak.html ile birebir. */
+:root {
+  --bg: #f3f2f7; --win: #ffffff; --fg: #1d1b26; --muted: #6b6880; --line: #dcdae6; --soft: #ecebf3;
+  --accent: #e2672f; --accent-fg: #ffffff; --blue: #2f6fe2; --green: #1f8f5c; --red: #d23f3f;
+  --hero1: #f6d2bf; --hero2: #d9d3f7;
+  --display: "Space Grotesk", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+
+  /* Kategori renkleri (taslaktaki t1–t4 kutuları ve üç ek ton): arka plan / yazı. */
+  --k-belge-bg: #f3c9b3; --k-belge-fg: #7a3214;
+  --k-tasarim-bg: #f5c6dc; --k-tasarim-fg: #7d1f4b;
+  --k-kod-bg: #d2cbf5; --k-kod-fg: #3b2f8a;
+  --k-veri-bg: #bfe6d2; --k-veri-fg: #145c3a;
+  --k-yazi-bg: #f2e2a8; --k-yazi-fg: #6a5208;
+  --k-guvenlik-bg: #c4dcf5; --k-guvenlik-fg: #1b4a7d;
+  --k-diger-bg: #dedce8; --k-diger-fg: #45425a;
+
+  --golge: 0 10px 30px -18px #0005;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121119; --win: #1b1a24; --fg: #eceaf5; --muted: #9c99b2; --line: #302e3e; --soft: #24232f;
+    --accent: #f0804a; --accent-fg: #1a0f08; --blue: #6f9cf0; --green: #4fc28d; --red: #f07070;
+    --hero1: #4a2a1c; --hero2: #2c2752;
+    --golge: 0 14px 34px -16px #000a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #121119; --win: #1b1a24; --fg: #eceaf5; --muted: #9c99b2; --line: #302e3e; --soft: #24232f;
+  --accent: #f0804a; --accent-fg: #1a0f08; --blue: #6f9cf0; --green: #4fc28d; --red: #f07070;
+  --hero1: #4a2a1c; --hero2: #2c2752;
+  --golge: 0 14px 34px -16px #000a;
+  color-scheme: dark;
+}

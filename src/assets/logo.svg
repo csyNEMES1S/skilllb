@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SkillLB">
+  <rect x="16" y="4" width="44" height="44" rx="12" fill="#e2672f" opacity="0.38"/>
+  <rect x="4" y="16" width="44" height="44" rx="12" fill="#e2672f"/>
+  <text x="26" y="49" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="32" fill="#ffffff">S</text>
+</svg>
