@@ -27,7 +27,7 @@ Son güncelleme: 2026-11-15, öğlen.
 | 13 Çok dilli arayüz (TR + EN) | ✅ incelendi |
 
 ## Sıradaki işler (sırayla)
-0. Katalog (98 skill yayında), profil README'si push edildi (2026-11-15). Arkadaşa paylaşım: masaüstünde `omer-skill-paketi.zip` (katalog dışı 12 skill) ve `omer-skill-baglantisi.txt` (65 skill'lik SkillLB liste bağlantısı).
+0. Katalog (98 skill yayında), profil README'si push edildi (2026-11-15). Arkadaşa paylaşım: masaüstünde `omer-tum-skillleri.zip` (53 skill + 16 eklenti; `kur.bat` çift tıkla, Claude Code ve Antigravity'ye kurar, eklentilerin açık/kapalı durumu korunur; sahte klasörde denendi). Paket yeniden üretilecekse: `~/.claude/skills` (synced ve video-ozet hariç, `cp -rL`) + `installed_plugins.json`/`settings.json`'dan eklentiler.txt.
    - Video izleme kuruldu (2026-11-15): `%USERPROFILE%\video-izleme\isle.ps1`, linkler `%OneDrive%\video-izleme\linkler.txt`, Görev Zamanlayıcı "Video izleme" (saatlik, gizli), skill `~/.claude/skills/video-ozet`. yt-dlp Python 3.12'de (3.13 kurulumu bozuk). whisper.cpp ASCII olmayan mutlak yolları açamıyor; betik göreli yol kullanıyor.
 1. Kullanıcı Releases'taki v0.1.0 taslağını yayınlar.
 2. 2. sürüm için fikirler: kullanıcı örnekleri ve onay kuyruğu, kod imzalama, klasör seçimini Rust tarafına almak (`ozel_yol_sec`).
