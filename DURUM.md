@@ -11,9 +11,9 @@ Son güncelleme: 2026-11-15, öğlen.
 
 ## Genel durum
 - **Katalog** (`katalog/`, ayrı repo `csyNEMES1S/skilllb-katalog`): yayında. https://csynemes1s.github.io/skilllb-katalog/catalog.json
-  - Yayındaki sürümde 62 skill var. **Yerelde 98 skill** (commit `ab0b8f2`, 2026-11-15) — henüz push edilmedi: `cd katalog; git push origin main`.
+  - Yayındaki sürümde 62 skill var. **Yerelde 98 skill** (commit'ler `ab0b8f2`, `c285abc`, 2026-11-15) — henüz push edilmedi: `cd katalog; git push origin main`.
   - 2026-11-15 eklenenler: bilgisayardaki skill'ler (avenoxai/avenoxskills, supabase, brag, tutor, ponytail, find-skills, trailofbits, owasp ...), raporlardaki adaylar (handoff, diagnosing-bugs, vibe-learn, video-watch, caveman ...) ve 6 güvenlik raporlama skill'i. Reddedilenler gerekçeleriyle `katalog/kesif-haric.txt` içinde.
-  - **Haftalık keşif** (`katalog/.github/workflows/kesif.yml`, her pazartesi): GitHub'da açık lisanslı yeni skill'leri bulur, taslak kayıtlarla tek PR açar; sahibi Türkçeleştirip birleştirir. Elle: `npm run kesif` / `npm run kesif -- --yerel ~/.agents/.skill-lock.json`.
+  - **Günlük keşif** (`katalog/.github/workflows/kesif.yml`, her gün 09:00 TR): önce `katalog/kesif-kuyruk.txt`'den (bilgisayardaki 876 skill'lik indeksten çıkan 681 aday; ruflo `$agent-*` sarmalayıcıları ve iç skill'ler hariç, ruflo eklentileri sonda), kuyruk bitince GitHub aramasından en çok 10 aday alır; metinleri GitHub Models ile Türkçeye çevirir (`models: read`; çeviri olmazsa İngilizce kalır), taslak kayıtlarla tek PR açar. Kullanıcı her gün PR'ı birleştirir (GitHub katkısı da sayılır). Açık keşif PR'ı varken yenisi açılmaz. GitHub Models çevirisi Actions'ta henüz hiç çalışmadı: ilk PR'da taslakların ilk satırına bak ("makine çevirisi" mi). Elle: `npm run kesif -- --kuyruk kesif-kuyruk.txt`.
   - Kullanıcının kendi skill'i `hackatomy-studyo` için public repo açıldı: https://github.com/csyNEMES1S/skills (yerelde `projelerim/skills`).
 - **Uygulama** (repo `csyNEMES1S/skilllb`, public): v0.1.0 etiketlendi. GitHub sürüm işi exe'yi derledi, Releases'ta **taslak** olarak duruyor. Yayınlamayı kullanıcı yapacak. Görev 0–13 bitti ve incelendi. 123 arayüz testi ve 122 Rust testi geçiyor. `npm run tauri build` çalışıyor: `src-tauri/target/release/bundle/nsis/SkillLB_0.1.0_x64-setup.exe` (3,34 MiB). Release exe yayındaki katalogla açılıyor, görseller yükleniyor.
 
@@ -27,7 +27,9 @@ Son güncelleme: 2026-11-15, öğlen.
 | 13 Çok dilli arayüz (TR + EN) | ✅ incelendi |
 
 ## Sıradaki işler (sırayla)
-0. Katalog commit'ini push et (`cd katalog; git push origin main`), sonra Actions'ta "Günlük derleme"nin yeşil bittiğini gör. Ardından kullanıcının istediği sıra: (1) video izleme kurulumu (yt-dlp, ffmpeg, whisper.cpp, linkler.txt, zamanlanmış görev; plan `projelerim/arastirma/2026-11-15-repo-arastirmasi.md` "Video izleme"), (3) GitHub profilini düzenleme.
+0. Push bekleyenler (kullanıcı onayıyla): `katalog` (2 commit) ve profil README'si (`projelerim/github-profil`, 1 commit). Katalog push'undan sonra Actions'ta "Günlük derleme"nin yeşil bittiğini gör, "Günlük keşif"i bir kez elle çalıştır (`gh workflow run kesif.yml -R csyNEMES1S/skilllb-katalog`).
+   - Video izleme kuruldu (2026-11-15): `%USERPROFILE%\video-izleme\isle.ps1`, linkler `%OneDrive%\video-izleme\linkler.txt`, Görev Zamanlayıcı "Video izleme" (saatlik, gizli), skill `~/.claude/skills/video-ozet`. yt-dlp Python 3.12'de (3.13 kurulumu bozuk). whisper.cpp ASCII olmayan mutlak yolları açamıyor; betik göreli yol kullanıyor.
+   - Profil: Instagram iki farklı kullanıcı adıyla geçiyor (`omerasafsrl` / `omerasafsrll`); kullanıcıya sorulacak.
 1. Kullanıcı Releases'taki v0.1.0 taslağını yayınlar.
 2. 2. sürüm için fikirler: kullanıcı örnekleri ve onay kuyruğu, kod imzalama, klasör seçimini Rust tarafına almak (`ozel_yol_sec`).
 3. Elle denenmemiş maddeler (kullanıcı isterse): Kurulu ekranında Kapat/Aç/Kaldır, Antigravity'ye kurulum, çevrimdışı şeridi. 2026-11-15 denemesinde `slack-gif-creator` artık kurulu değildi (Kurulu (0)), bu yüzden yeni bir skill kurulmadan Kapat/Aç denenemedi; bu akışlar Rust testleriyle kapsanıyor.
